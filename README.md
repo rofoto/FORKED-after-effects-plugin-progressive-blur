@@ -51,6 +51,15 @@ AE_SDK=~/AfterEffectsSDK/Examples ./build.sh --install
 - **Alpha:** blurs premultiplied (premultiply → blur → unpremultiply), so transparent edges don't halo.
 - **Measured on this Mac, UHD, r = 250:** GPU kernels 14 ms; CPU 71 ms.
 
+## EffectCraft / Linux GPU port
+
+This fork also includes an **EffectCraft** port in [`effectcraft-progressive-blur/`](effectcraft-progressive-blur/):
+
+- **EffectCraft WASM plugin** (`src/`) — installable EffectCraft effect (ABI 1). Portable on Linux/macOS/Windows (CPU, WASM sandbox). See [install instructions](effectcraft-progressive-blur/README.md#1-effectcraft-wasm-plugin-install-into-effectcraft).
+- **Linux GPU runner** (`gpu-runner/`) — standalone **wgpu/Vulkan** compute implementation that runs the blur on the GPU (verified on NVIDIA GTX 1060 / Vulkan). See [GPU runner instructions](effectcraft-progressive-blur/README.md#2-gpu-runner-linux-gpu-wgpuvulkan).
+
+Note: the EffectCraft WASM plugin ABI is CPU-sandboxed (no GPU). True in-app GPU acceleration on Linux requires integrating the WGSL kernel as a native/built-in EffectCraft engine effect.
+
 ## Known limits (`ponytail:` comments in source)
 
 Built and verified against After Effects SDK 26.5 (macOS).
